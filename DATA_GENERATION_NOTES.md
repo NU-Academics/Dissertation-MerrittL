@@ -1,6 +1,6 @@
 ## Data generation notes
 
-This section documents how the manipulated images in this dataset were generated. Values below were taken from the Program 2 notebook (untiling, deepfake generation, and sampling). Items marked [verify] should be checked against the code before publishing.
+This section documents how the manipulated images in this dataset were generated. Values below were taken from the Program 2 notebook (untiling, deepfake generation, and sampling).
 
 ### Common settings
 - Source images: AFHQ (cat, dog, wild). No images of people are used.
@@ -15,7 +15,7 @@ Each manipulated image is labeled by technique. Per-image size and location valu
 | Technique | What it does | Size | Location |
 |---|---|---|---|
 | copy_move | Copies a random elliptical patch and pastes it elsewhere in the same image (Poisson blending) | Ellipse radii 10-45% of image dimensions; patch rotated -35 to +35 degrees and scaled 0.7-1.3 | Source center 30-70% of the image; paste position random anywhere the patch fits |
-| splicing | Blends an elliptical region from a donor image into a target image (Poisson, mixed clone) | Ellipse radii 10-45% of image dimensions | [verify] Pasted at the image center by default (center not randomized) |
+| splicing | Blends an elliptical region from a donor image into a target image (Poisson, mixed clone) | Ellipse radii 10-45% of image dimensions | Pasted at the image center (position not randomized) |
 | inpaint | Removes random elliptical regions and fills them (OpenCV Telea inpainting) | Total masked area 0.5-5% of pixels; 5-23 ellipses; each ellipse semi-axis 1-10% of the shorter image side; 11 px feathering | Random, with ellipse centers kept 6% away from the borders |
 | swap_like | Blends an elliptical or irregular head/face region from another image of the same species | Ellipse radii 10-45%; irregular masks use 5-12 strokes (about 35% of images) | Blended at the mask centroid |
 | postproc | Global processing, no local edit: resample at 0.75x or 1.25x, then either Gaussian blur (kernel 3 or 5, sigma 0.5-1.5) or noise (std 2-8), then one JPEG pass at Q=95 plus the final write | Whole image | Whole image |
@@ -31,4 +31,4 @@ Each manipulated image is labeled by technique. Per-image size and location valu
 - Per-image masks could be added in a future release.
 
 ### Licenses
-- AFHQ and StarGAN-v2 are used under their own terms (AFHQ is noncommercial, CC BY-NC 4.0) [verify against the LICENSE and NOTICE files in the StarGAN-v2 repository]. Check these terms before reusing the data.
+- AFHQ is released for noncommercial use (CC BY-NC 4.0). StarGAN-v2 is used under the license in its repository. Users of this dataset should follow those terms.
